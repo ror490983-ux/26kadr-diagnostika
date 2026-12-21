@@ -313,12 +313,13 @@ a:hover{color:var(--blue-hover)}
 
 /* 10. Кейсы */
 .cases{display:grid;gap:16px}
-@media (min-width:860px){.cases{grid-template-columns:repeat(3,1fr);gap:20px}}
-.case{padding:26px 24px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow)}
-.case__niche{display:inline-block;margin-bottom:18px;padding:5px 12px;border-radius:99px;background:var(--blue-50);color:var(--blue-strong);font-size:14px;font-weight:700}
-.case dt{margin-top:14px;font-size:13px;font-weight:700;color:var(--ink-3)}
-.case dt:first-child{margin-top:0}
-.case dd{margin-top:2px;font-weight:600}
+@media (min-width:768px){.cases{grid-template-columns:repeat(2,1fr);gap:24px}}
+.case{padding:28px 24px 30px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow)}
+.case__label{font-size:14px;font-weight:700;color:var(--blue-strong)}
+.case__name{margin:6px 0 22px;font-size:clamp(24px,2.6vw,30px)}
+.case .ticks{font-size:16px;line-height:1.5}
+.case .ticks li::before{top:1px}
+@media (min-width:960px){.case{padding:36px 36px 38px}}
 
 /* 11. Эксперты */
 .experts{display:grid;gap:20px}
@@ -359,8 +360,6 @@ a:hover{color:var(--blue-hover)}
 @media (min-width:560px) and (max-width:959.98px){.lead-msg__btns{grid-template-columns:1fr 1fr}}
 .lead-msg .btn{justify-content:flex-start;padding-left:20px}
 .lead-msg .btn .ic{color:var(--blue-strong)}
-.lead-msg__phone{margin-top:18px;color:var(--ink-2)}
-.lead-msg__phone a{font-weight:700;color:var(--ink);text-decoration:none}
 
 .field{margin-bottom:20px}
 .field__label{display:block;margin-bottom:8px;font-size:16px;font-weight:700}
@@ -711,22 +710,30 @@ fieldset.field legend{padding:0}
 
 <div class="divider" aria-hidden="true"><svg><use href="#i-piece"/></svg></div>
 
-<!-- 10. Кейсы. Заглушки: заполнить реальными данными с согласия клиентов -->
+<!-- 10. Кейсы -->
 <section class="section section--tight-top" id="keysy">
   <div class="container">
     <div class="section__head reveal"><h2 class="h2">Кейсы</h2></div>
     <div class="cases">
       <article class="case reveal" style="--d:0">
-        <p class="case__niche">[ниша]</p>
-        <dl><dt>Что было</dt><dd>[что было]</dd><dt>Что нашли</dt><dd>[что нашли]</dd><dt>Что изменилось</dt><dd>[результат]</dd></dl>
+        <p class="case__label">Кейс Марины Уколовой</p>
+        <h3 class="case__name">Gamma D’oro</h3>
+        <ul class="ticks">
+          <li>Разработаны системы адаптации, оплаты труда и&nbsp;обучения сотрудников</li>
+          <li>Внедрены регламенты и&nbsp;табели учёта рабочего времени</li>
+          <li>Выстроена система бесперебойной работы</li>
+          <li>Набраны и&nbsp;обучены сотрудники</li>
+        </ul>
       </article>
       <article class="case reveal" style="--d:1">
-        <p class="case__niche">[ниша]</p>
-        <dl><dt>Что было</dt><dd>[что было]</dd><dt>Что нашли</dt><dd>[что нашли]</dd><dt>Что изменилось</dt><dd>[результат]</dd></dl>
-      </article>
-      <article class="case reveal" style="--d:2">
-        <p class="case__niche">[ниша]</p>
-        <dl><dt>Что было</dt><dd>[что было]</dd><dt>Что нашли</dt><dd>[что нашли]</dd><dt>Что изменилось</dt><dd>[результат]</dd></dl>
+        <p class="case__label">Кейс Марины Уколовой</p>
+        <h3 class="case__name">«Кантата»</h3>
+        <ul class="ticks">
+          <li>За&nbsp;неделю, в&nbsp;пандемию, открыт <span class="nw">интернет-магазин</span></li>
+          <li>Обучены менеджеры по&nbsp;продажам</li>
+          <li>Набраны курьеры</li>
+          <li>Внедрены стандарты сервиса</li>
+        </ul>
       </article>
     </div>
   </div>
@@ -859,7 +866,6 @@ fieldset.field legend{padding:0}
         <a class="btn btn--ghost" href="https://t.me/ukolovamarin" target="_blank" rel="noopener" data-goal="messenger_click"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Написать в&nbsp;Telegram</a>
         <a class="btn btn--ghost" href="https://wa.me/79954751279" target="_blank" rel="noopener" data-goal="messenger_click"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Написать в&nbsp;WhatsApp</a>
       </div>
-      <p class="lead-msg__phone">Или позвоните: <a href="tel:+79954751279">+7&nbsp;995&nbsp;475-12-79</a></p>
     </div>
   </div>
 </section>
@@ -873,14 +879,14 @@ fieldset.field legend{padding:0}
     <div>
       <h3>Контакты</h3>
       <ul>
-        <li><a href="tel:+79954751279">+7&nbsp;995&nbsp;475-12-79</a> — телефон и&nbsp;<a href="https://wa.me/79954751279" target="_blank" rel="noopener" data-goal="messenger_click">WhatsApp</a></li>
+        <li><a href="https://wa.me/79954751279" target="_blank" rel="noopener" data-goal="messenger_click">Написать в&nbsp;WhatsApp</a></li>
         <li>Telegram <a href="https://t.me/ukolovamarin" target="_blank" rel="noopener" data-goal="messenger_click">@ukolovamarin</a></li>
         <li><a href="mailto:avseliverstova@yandex.ru">avseliverstova@yandex.ru</a></li>
       </ul>
     </div>
     <div>
       <h3>Реквизиты</h3>
-      <p>ИП Селиверстова Александра Васильевна<br>ИНН [ИНН]</p>
+      <p>ИП Селиверстова Александра Васильевна<br>ИНН 744720444442</p>
       <p style="margin-top:12px"><a href="https://podbor-rf.ru/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
     </div>
   </div>
@@ -896,8 +902,9 @@ fieldset.field legend{padding:0}
   'use strict';
 
   /* ===== Настройки ===== */
-  // Куда отправляется форма. send.php лежит рядом с этой страницей и пересылает заявку на почту.
-  var FORM_ENDPOINT = 'send.php';
+  // Куда отправляется форма: адрес веб-приложения Google Apps Script (заканчивается на /exec).
+  // Оно записывает заявку в Google Таблицу и присылает её в Telegram. Пока адреса нет, форма не отправляет заявки.
+  var FORM_ENDPOINT = '';
   // Номер счётчика Яндекс Метрики, например 12345678. Пока 0 — цели не отправляются.
   var METRIKA_ID = 0;
 
@@ -1004,14 +1011,16 @@ fieldset.field legend{padding:0}
 
     // Если страницу открыли файлом с компьютера, отправлять некуда: показываем, как будет выглядеть ответ.
     if (location.protocol === 'file:') { setTimeout(showSuccess, 500); return; }
-    // Черновик на GitHub Pages: там нет PHP, поэтому заявку отправить нельзя — честно говорим об этом.
-    if (/\.github\.io$/.test(location.hostname)) {
-      status.textContent = 'Это черновик сайта, заявки с него пока не отправляются. Напишите нам в Telegram или WhatsApp.';
+    // Приём заявок ещё не подключён — честно говорим об этом и предлагаем мессенджеры.
+    if (!FORM_ENDPOINT) {
+      status.textContent = 'Форма пока не принимает заявки. Напишите нам в Telegram или WhatsApp.';
       submitBtn.disabled = false; submitBtn.textContent = 'Записаться на диагностику';
       return;
     }
 
-    fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+    var body = new URLSearchParams();
+    data.forEach(function (v, k) { body.append(k, v); });
+    fetch(FORM_ENDPOINT, { method: 'POST', body: body })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (!j || j.ok !== true) throw new Error('send failed'); showSuccess(); })
       .catch(function () {
