@@ -17,14 +17,24 @@
 <script>document.documentElement.classList.add('js');</script>
 
 <!--
-  Яндекс Метрика.
-  1. Создайте счётчик на metrika.yandex.ru и вставьте его код сюда, вместо этого комментария.
-  2. Впишите номер счётчика в METRIKA_ID в самом конце страницы.
-  3. В Метрике создайте цели типа «JavaScript-событие» с идентификаторами:
+  Цели для Метрики (создаются в Метрике, тип «JavaScript-событие»):
      zapis_click     — нажатие на любую кнопку записи;
      form_submit     — заявка с формы отправлена;
      messenger_click — переход в Telegram или WhatsApp.
+  Номер счётчика также прописан в METRIKA_ID в конце страницы.
 -->
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115268376', 'ym');
+
+    ym(115268376, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 
 <style>
 @font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -441,6 +451,7 @@ fieldset.field legend{padding:0}
 </style>
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/115268376" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
 <!-- Значки (линейные иконки), используются по всей странице -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -906,8 +917,8 @@ fieldset.field legend{padding:0}
   // Куда отправляется форма: адрес веб-приложения Google Apps Script (заканчивается на /exec).
   // Оно записывает заявку в Google Таблицу и присылает её в Telegram. Пока адреса нет, форма не отправляет заявки.
   var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxJXJqixjgKygMlNYB4g5dQXAws3detFRCWGwH-QdKBLTVJS4b_KCm7N3KvZ5DX8OLx/exec';
-  // Номер счётчика Яндекс Метрики, например 12345678. Пока 0 — цели не отправляются.
-  var METRIKA_ID = 0;
+  // Номер счётчика Яндекс Метрики — для отправки целей.
+  var METRIKA_ID = 115268376;
 
   function goal(name) {
     try { if (METRIKA_ID && typeof window.ym === 'function') window.ym(METRIKA_ID, 'reachGoal', name); } catch (e) {}
